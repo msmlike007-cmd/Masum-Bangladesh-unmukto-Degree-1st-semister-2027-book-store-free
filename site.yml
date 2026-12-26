@@ -19,12 +19,4 @@ jobs:
           cp $P/legacy/build/pdf.min.mjs $P/legacy/build/pdf.worker.min.mjs _site/
           cp -r $P/cmaps $P/standard_fonts _site/
           for b in bba_1301:4 ben_1301:3 bce_1301:9 bce_1302:9; do
-            d=${b%:*}; mkdir -p _site/pdf/$d
-            for i in $(seq 1 ${b#*:}); do
-              curl -fL --retry 3 -o _site/pdf/$d/Unit-0$i.pdf https://www.ebookbou.edu.bd/Books/Text/SSHL/BABSS/$d/Unit-0$i.pdf
-            done
-          done
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - uses: actions/deploy-pages@v4
+            d=${b%:*}; mkdir -p _site/pdf/
