@@ -1,0 +1,30 @@
+name: site
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir _site && cp index.html r.js data.js s.css _site/
+          npm i pdfjs-dist@4.10.38
+          P=node_modules/pdfjs-dist
+          cp $P/legacy/build/pdf.min.mjs $P/legacy/build/pdf.worker.min.mjs _site/
+          cp -r $P/cmaps $P/standard_fonts _site/
+          for b in bba_1301:4 ben_1301:3 bce_1301:9 bce_1302:9; do
+            d=${b%:*}; mkdir -p _site/pdf/$d
+            for i in $(seq 1 ${b#*:}); do
+              curl -fL --retry 3 -o _site/pdf/$d/Unit-0$i.pdf https://www.ebookbou.edu.bd/Books/Text/SSHL/BABSS/$d/Unit-0$i.pdf
+            done
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
