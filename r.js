@@ -1,5 +1,5 @@
 import * as pdf from "./pdf.min.mjs";
-import {books,q} from "./data.js";
+import {books,q,paper} from "./data.js";
 pdf.GlobalWorkerOptions.workerSrc="pdf.worker.min.mjs";
 const $=id=>document.getElementById(id);
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -7,14 +7,14 @@ let doc,page=1,zoom=1,key="",job=0;
 books.forEach((b,bi)=>{const h=document.createElement("h3");h.textContent=b.n;$("side").append(h);
  b.u.forEach((name,ui)=>{const k=b.d+"-"+(ui+1),row=document.createElement("div");row.className="u";
   const c=document.createElement("input");c.type="checkbox";c.title="পড়া শেষ";c.checked=get("done"+k)==="1";c.onchange=()=>set("done"+k,c.checked?"1":"0");
-  const btn=document.createElement("button");const list=bi===3?q[ui].split("|"):[];
+  const btn=document.createElement("button");const list=q[bi][ui]?q[bi][ui].split("|"):[];
   const mark=list.some(x=>x.split(";")[1].includes(","))?" 🔴":list.length?" 🟡":"";
   btn.textContent=(ui+1)+". "+name+mark;btn.onclick=()=>open(b,ui,k,list,btn);
   row.append(c,btn);$("side").append(row);});});
 async function open(b,ui,k,list,btn){
  const mine=++job;key=k;document.querySelector(".on")?.classList.remove("on");btn.classList.add("on");
  $("title").textContent=b.n+", ইউনিট "+(ui+1);$("book").textContent="";$("num").textContent="লোড হচ্ছে…";doc=null;
- $("q").innerHTML=list.length?list.map(x=>{const [t,y]=x.split(";");return `<p>${y.includes(",")?"🔴":"🟡"} ${t} (সাল: ${y})</p>`}).join(""):"<p>এই ইউনিটের যাচাই করা প্রশ্ন এখনো যোগ হয়নি।</p>";
+ $("q").innerHTML=list.length?list.map(x=>{const [t,y]=x.split(";");return `<p>${y.includes(",")?"🔴":"🟡"} ${t} (সাল: ${y})</p>`}).join(""):(paper[books.indexOf(b)]?`<p><a href="${paper[books.indexOf(b)]}" target="_blank" style="color:inherit">২০১৯ সালের প্রশ্নপত্রের ছবি দেখুন</a> (ইউনিট ভাগ করা হয়নি)</p>`:"<p>প্রশ্ন পাওয়া যায়নি।</p>");
  $("note").value=get("note"+k)||"";if(innerWidth<800)$("side").classList.add("hide");
  try{const d=await pdf.getDocument({url:`pdf/${b.d}/Unit-0${ui+1}.pdf`,cMapUrl:"cmaps/",cMapPacked:true,standardFontDataUrl:"standard_fonts/"}).promise;
   if(mine!==job)return;doc=d;page=Math.min(+get("page"+k)||1,d.numPages);show();}
@@ -37,3 +37,4 @@ $("note").oninput=()=>key&&set("note"+key,$("note").value);
 $("theme").onchange=e=>{document.documentElement.dataset.t=e.target.value;set("theme",e.target.value)};
 $("theme").value=get("theme")||"day";document.documentElement.dataset.t=$("theme").value;
 let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(show,250)});
+$("qb").onclick=()=>{const x=document.querySelector("details");x.open=!x.open;};

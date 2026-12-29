@@ -1,17 +1,20 @@
-:root{--desk:#3f5b52;--paper:#fffdf6;--ink:#222;--bar:#eef1ec}
+:root{--desk:#3f5b52;--paper:#f6ecd2;--ink:#222;--bar:#efe3c4}
 [data-t=sepia]{--desk:#6b533c;--paper:#f1e4c9;--bar:#e6d7b8}
 [data-t=night]{--desk:#101614;--paper:#1f2321;--ink:#e4e0d6;--bar:#2a302d}
-*{box-sizing:border-box}body{margin:0;display:flex;height:100vh;font-family:"Noto Serif Bengali",serif;background:var(--bar);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;display:flex;height:100dvh;font-family:"Noto Serif Bengali",serif;background:var(--bar);color:var(--ink)}
 nav{width:300px;overflow:auto;padding:8px;flex:none}nav h3{font-size:15px;margin:14px 4px 4px}
 .u{display:flex;gap:6px;align-items:center}.u button{flex:1;text-align:left}.on{outline:2px solid #b5552b}
 button,select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid #8886;border-radius:4px;padding:5px 9px}
-main{flex:1;display:flex;flex-direction:column;min-width:0}header,footer{display:flex;gap:8px;padding:8px;align-items:center;justify-content:center}header b{flex:1}
+main{flex:1;display:flex;flex-direction:column;min-width:0}header,footer{flex-wrap:wrap;display:flex;gap:8px;padding:8px;align-items:center;justify-content:center}header b{flex:1}
 #stage{flex:1;overflow:auto;background:var(--desk);padding:16px}
 #book{display:flex;justify-content:safe center;width:max-content;min-width:100%}
-#book canvas{background:#fff;box-shadow:0 6px 18px #0007;transform-origin:left;animation:turn .35s}
+#book canvas{background:#f6ecd2;filter:sepia(.28);box-shadow:0 6px 18px #0007;transform-origin:left;animation:turn .35s}
 #book canvas+canvas{border-left:1px solid #0003;box-shadow:inset 14px 0 18px -14px #0008,0 6px 18px #0007}
 [data-t=sepia] canvas{filter:sepia(.5)}[data-t=night] canvas{filter:invert(.88) hue-rotate(180deg)}
 @keyframes turn{from{transform:perspective(900px) rotateY(-25deg);opacity:.4}}
 @media(prefers-reduced-motion:reduce){canvas{animation:none!important}}
 details{padding:6px 12px;max-height:35vh;overflow:auto}textarea{width:100%;min-height:60px}
 .hide{display:none}@media(max-width:800px){nav{position:fixed;inset:0 20% 0 0;background:var(--bar);z-index:2}}
+[data-t=night]{--desk:#171a19;--paper:#262a28;--ink:#e8e2d2;--bar:#202422}
+[data-t=sepia] #book canvas{filter:sepia(.55)}
+[data-t=night] #book canvas{filter:invert(.86) sepia(.3) brightness(1.08) contrast(1.05)}
